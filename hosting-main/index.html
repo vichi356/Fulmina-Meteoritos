@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Práctica Videojuego</title>
+    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+    <script src="js/app.js"></script>
+</head>
+<body>
+	<!--ESCENA PARA VR -->
+    <a-scene>
+
+		<!-- CARGAMOS ASSETS PARA EL PROYECTO -->
+        <a-assets>
+            <img src="textures/ivana-cajina-asuyh-_ZX54-unsplash.jpg" id="sky">
+        </a-assets>
+
+        <template id="aliens">
+            <a-entity>
+                <a-entity
+                    geometry="primitive: cylinder; radius: 1; height: 0.20"
+                    material="shader: standard; color: #c197ce; metalness: 0.8; roughness: 0.3"
+                    position="0 0 0"
+                    class="meteor">
+                </a-entity>
+                <a-entity
+                    geometry="primitive: cylinder; radius: 0.82; height: 0.12"
+                    material="shader: standard; color: #656668; metalness: 0.75; roughness: 0.25"
+                    position="0 0.12 0"
+                    class="meteor">
+                </a-entity>
+                <a-entity
+                    geometry="primitive: sphere; radius: 0.58; thetaLength: 90"
+                    material="shader: standard; color: #41a1b4; metalness: 0.35; roughness: 0.2; opacity: 0.8; transparent: true"
+                    position="0 0.12 0"
+                    class="meteor">
+                </a-entity>
+                <a-entity
+                    geometry="primitive: torus; radius: 0.86; radiusTubular: 0.035"
+                    material="shader: standard; color: #ffbb00; emissive: #a87516; metalness: 0.6; roughness: 0.25"
+                    position="0 -0.02 0"
+                    rotation="90 0 0"
+                    class="meteor">
+                </a-entity>
+            </a-entity>
+        </template>
+        
+
+		<!-- CREAMOS ENTORNO (CIELO) -->
+        <a-sky src="#sky"></a-sky>
+
+		<!-- CREAMOS ENTIDADES DE ÓRBITAS EN LA QUE SE UBICARÁN LOS METEORITOS -->
+        <a-entity class="orbit" position="0 3 0" rotation="0 0 0"
+            animation="property: rotation; to: 0 360 360; loop: true; dur: 40000;  easing: linear">
+        </a-entity>
+
+        <a-entity class="orbit" position="0 0 0" rotation="0 0 -45"
+            animation="property: rotation; to: 0 -360 0; loop: true; dur: 30000; easing: linear">
+        </a-entity>
+
+        <a-entity class="orbit" position="0 -3 0" rotation="0 0 -90"
+            animation="property: rotation; to: 0 360 360; loop: true; dur: 20000; easing: linear">
+        </a-entity>
+
+        <a-entity class="orbit" position="0 0 0" rotation="0 0 -120"
+            animation="property: rotation; to: 360 -360 0; loop: true; dur: 50000; easing: linear">
+        </a-entity>
+
+        <a-entity class="orbit" position="0 0 0" rotation="0 0 -150" 
+            animation="property: rotation; to: 360 -360 0; loop: true; dur: 10000; easing: linear">
+        </a-entity>
+
+        <!-- ENTIDAD PARA DECLARACIÓN MANUAL DE METEORITO (NO LOS ESTABLECEREMOS ASÍ)
+        <a-entity geometry="primitive:sphere; radius:3" material="shader:flat; src:#meteor" position="0 0 -10"></a-entity>
+        -->
+		<!-- ENTIDAD PARA LA CAMARA Y LOS CONTROLES DE CÁMARA POR MIRADA -->
+        <a-entity camera look-controls>
+
+            <!--ELEMENTO PARA EL TEXTO-->
+            <a-text value="0 ALIENS FULMINADOS" color="black" position="0 -0.1 -1" width="1" align="center"></a-text>
+
+            <!-- ELEMENTO CURSOR PARA CREAR INTERACCIÓN CON METEORITOS (FUSE = CUANDO ESTÉ EN UN ELEMENTO)-->
+            <a-entity cursor="fuse: true; fuseTimeout: 30" position="0 0 -1" raycaster="objects: .meteor"
+                geometry="primitive: ring; radiusInner: 0.02; radiusOuter: 0.04" color="#000000"></a-entity>
+                <!-- RAYCASTER: MEJORAMOS RENDIMIENTO PARA NO LANZAR CLICK CONTINUAMENTE-->
+        </a-entity>
+    </a-scene>
+</body>
+</html>
